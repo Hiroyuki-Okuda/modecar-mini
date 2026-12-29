@@ -61,13 +61,13 @@ def main() -> None:
             if key in ("q", "\x1b", "\x03"):
                 running = False
             elif key == "w":
-                throttle_duty = min(100, throttle_duty + JOG_STEP)
+                throttle_duty = min(100, throttle_duty + setting.JOG_STEP)
             elif key == "s":
-                throttle_duty = max(-100, throttle_duty - JOG_STEP)
+                throttle_duty = max(-100, throttle_duty - setting.JOG_STEP)
             elif key == "a":
-                steering_duty = min(100, steering_duty + JOG_STEP)
+                steering_duty = min(100, steering_duty + setting.JOG_STEP)
             elif key == "d":
-                steering_duty = max(-100, steering_duty - JOG_STEP)
+                steering_duty = max(-100, steering_duty - setting.JOG_STEP)
             elif key in ("n", " "):
                 steering_duty = 0
                 throttle_duty = 0
