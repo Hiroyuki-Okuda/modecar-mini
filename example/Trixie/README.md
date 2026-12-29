@@ -4,6 +4,7 @@ ModeCarMini HBX のサンプルです．OS と配線の準備は [Trixie セッ�
 
 | フォルダ | 主なプログラム | 内容 |
 | --- | --- | --- |
+| [`CAMERA/`](CAMERA/) | `capture_jpg.sh` | rpicam-stillで静止画を1枚撮影しJPEGで保存 |
 | [`LIDAR/`](LIDAR/) | `test_lidar.py`，`plot_lidar.py` | T-mini Plus の10スキャンをテキスト表示，または Pygame で点群を表示 |
 | [`UTIL/`](UTIL/) | `joycon_test.py`，`joycon.py` | ジョイスティックの軸・ボタンを確認し，自動走行に入力を渡す |
 | [`PWM/`](PWM/) | `motor_interactive.py`，`motor_jog.py`，`joy_drive.py` | 数値入力，キー操作，ジョイスティックによる操舵と駆動．車体設定は `setting.py` |
