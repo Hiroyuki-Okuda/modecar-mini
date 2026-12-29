@@ -13,10 +13,10 @@ ModeCarMini HBX のサンプルです．OS と配線の準備は [Trixie セッ�
 
 ## LiDAR とジョイスティック
 
-Wiki の手順で固定した YDLidar-SDK のソースを用意します．`setup.sh` は指定先から Python バインディングをビルドし，Pygame とともに `LIDAR/.venv` に入れます．表示の初期化も確認するので，セットアップは Pi のデスクトップ上で実行します．
+Wiki の手順で固定した YDLidar-SDK のソースを用意します．`setup.sh` は指定先から Python バインディングをビルドし，Pygame とともに `LIDAR/.venv` に入れます．セットアップとテキストの点群取得は SSH から実行できます．ウィンドウで点群を見る場合は，Pi のデスクトップ上で `plot_lidar.py` を実行します．
 
 ```bash
-YDLIDAR_SDK_DIR="$HOME/YDLidar-SDK" bash LIDAR/setup.sh
+bash LIDAR/setup.sh
 LIDAR/.venv/bin/python LIDAR/test_lidar.py
 LIDAR/.venv/bin/python LIDAR/plot_lidar.py
 python3 UTIL/joycon_test.py

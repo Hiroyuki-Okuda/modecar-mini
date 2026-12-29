@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 VENV_DIR="${SCRIPT_DIR}/.venv"
-SDK_DIR="${YDLIDAR_SDK_DIR:-/home/pi/YDLidar-SDK}"
+SDK_DIR="${YDLIDAR_SDK_DIR:-${HOME}/YDLidar-SDK}"
 
 if [[ ! -f "${SDK_DIR}/setup.py" || ! -f "${SDK_DIR}/CMakeLists.txt" ]]; then
     echo "YDLidar SDK source not found in: ${SDK_DIR}" >&2
@@ -44,10 +44,15 @@ echo "Building and installing the YDLidar Python SDK..."
 
 echo "Checking runtime libraries and Pygame rendering..."
 "${VENV_DIR}/bin/python" - <<'PY'
+import os
+
 import pygame
 import ydlidar
 
 print("YDLidar SDK import: OK")
+
+if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
 pygame.display.init()
 pygame.font.init()

@@ -5,20 +5,20 @@
 
 ## セットアップと実行
 
-Raspberry Pi OS Trixie のデスクトップ上で，`example/Trixie` の下にある `LIDAR` ディレクトリからセットアップスクリプトを実行します。システムのビルド依存パッケージをインストールし、YDLidar SDKとPygameから専用の `.venv` 環境を作成します。セットアップ時にSDKのimport、Pygameの表示・描画・フォント初期化、およびPythonパッケージ依存関係を確認します。
+Raspberry Pi OS Trixie 上で，`example/Trixie/LIDAR` から普段のログインユーザーでセットアップします．スクリプト全体に `sudo` を付ける必要はありません．必要なシステムパッケージのインストール時だけスクリプトが `sudo` を使います．YDLidar の Python バインディングと Pygame は，このディレクトリの `.venv` に入ります．SSH からも実行でき，画面がない場合の描画チェックには SDL のダミードライバーを使います．
 
 ```bash
-cd LIDAR
+cd example/Trixie/LIDAR
 ./setup.sh
 ```
 
-セットアップ完了後、次のコマンドで実行します。
+セットアップ完了後，`.venv` の Python でテキスト出力のテストを実行します．
 
 ```bash
 .venv/bin/python test_lidar.py
 ```
 
-点群ビューアは次のコマンドで起動します。
+点群ビューアは Pi のデスクトップ上で起動します．
 
 ```bash
 .venv/bin/python plot_lidar.py
@@ -26,7 +26,7 @@ cd LIDAR
 
 点群はデフォルトで左右反転ON、回転角度+90度で表示します。左上の「LR FLIP」ボタンで左右反転を切り替えられます。マウスホイールで原点を中心に拡大・縮小し、ボタン以外の場所を左ドラッグすると点群の向きを回転できます。ウィンドウサイズも変更できます。
 
-セットアップスクリプトはSDKソースを `/home/pi/YDLidar-SDK` から読み込みます。別の場所にSDKソースがある場合は、`YDLIDAR_SDK_DIR` で指定できます。
+SDK ソースの既定の場所は `~/YDLidar-SDK` です．ソースがない場合は [Trixie セットアップ](https://github.com/Hiroyuki-Okuda/modecar-mini/wiki/Setup_RPiOS_Trixie) に従って，固定した SDK を取得します．別の場所にある場合は，`setup.py` と `CMakeLists.txt` があるディレクトリを `YDLIDAR_SDK_DIR` で指定します．
 
 ```bash
 YDLIDAR_SDK_DIR=/path/to/YDLidar-SDK ./setup.sh
