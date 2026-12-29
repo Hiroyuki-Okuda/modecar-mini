@@ -13,12 +13,12 @@ ModeCarMini HBX のサンプルです．OS と配線の準備は [Trixie セッ�
 
 ## LiDAR とジョイスティック
 
-Wiki の手順で固定した YDLidar-SDK のソースを用意します．`setup.sh` は指定先から Python バインディングをビルドし，Pygame とともに `LIDAR/.venv` に入れます．セットアップとテキストの点群取得は SSH から実行できます．ウィンドウで点群を見る場合は，Pi のデスクトップ上で `plot_lidar.py` を実行します．
+Wiki の手順で固定した YDLidar-SDK のソースを用意します．`setup.sh` は指定した SDK ソースから Python バインディングをビルドしてログインユーザーの Python パッケージ領域に入れます．Pygame は APT で導入します．仮想環境は不要です．セットアップとテキストの点群取得は SSH から実行できます．ウィンドウで点群を見る場合は，Pi のデスクトップ上で `plot_lidar.py` を実行します．
 
 ```bash
 bash LIDAR/setup.sh
-LIDAR/.venv/bin/python LIDAR/test_lidar.py
-LIDAR/.venv/bin/python LIDAR/plot_lidar.py
+python3 LIDAR/test_lidar.py
+python3 LIDAR/plot_lidar.py
 python3 UTIL/joycon_test.py
 ```
 
@@ -26,18 +26,18 @@ python3 UTIL/joycon_test.py
 
 **同梱の `PWM/setting.py` の ESC 停止値は `410` ですが，Wiki の車体では `410` で前進し，`368` を停止に使いました．** 駆動モーターを切り離すか駆動輪を浮かせ，バッテリーをすぐに切れる状態で，ESC の停止値・方向とステアの中央・可動範囲を確認して `setting.py` に反映してください．
 
-Python の PWM サンプルは既存の `Adafruit_PCA9685` を使用します．実機出力を使う場合は LiDAR のセットアップ後，同じ仮想環境に追加します．旧ドライバーの Trixie 実機でのインストールと PWM 出力は，今回の掲載作業では再検証していません．[旧ドライバーの配布元](https://pypi.org/project/Adafruit-PCA9685/)
+Python の PWM サンプルは既存の `Adafruit_PCA9685` を使用します．実機出力を使う場合は LiDAR のセットアップ後，同じユーザーの Python パッケージ領域に追加します．旧ドライバーの Trixie 実機でのインストールと PWM 出力は，今回の掲載作業では再検証していません．[旧ドライバーの配布元](https://pypi.org/project/Adafruit-PCA9685/)
 
 ```bash
-LIDAR/.venv/bin/python -m pip install Adafruit-PCA9685
+python3 -m pip install --target "$(python3 -m site --user-site)" Adafruit-PCA9685
 ```
 
 | コマンド | 操作 |
 | --- | --- |
-| `LIDAR/.venv/bin/python PWM/motor_interactive.py` | 操舵・駆動の指令を数値で入力 |
-| `LIDAR/.venv/bin/python PWM/motor_jog.py` | W/S で駆動，A/D で操舵，N またはスペースで中立 |
-| `LIDAR/.venv/bin/python PWM/joy_drive.py` | ジョイスティックまたはキーボードで操作 |
-| `LIDAR/.venv/bin/python AD/AD_RightHand.py --test` | LiDAR とジョイスティックを読み，PWM を出さずに指令を表示 |
+| `python3 PWM/motor_interactive.py` | 操舵・駆動の指令を数値で入力 |
+| `python3 PWM/motor_jog.py` | W/S で駆動，A/D で操舵，N またはスペースで中立 |
+| `python3 PWM/joy_drive.py` | ジョイスティックまたはキーボードで操作 |
+| `python3 AD/AD_RightHand.py --test` | LiDAR とジョイスティックを読み，PWM を出さずに指令を表示 |
 
 右壁追従の設定と実機運転は [AD の説明](AD/README.md)を参照してください．
 

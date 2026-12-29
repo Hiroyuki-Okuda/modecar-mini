@@ -5,23 +5,23 @@
 
 ## セットアップと実行
 
-Raspberry Pi OS Trixie 上で，`example/Trixie/LIDAR` から普段のログインユーザーでセットアップします．スクリプト全体に `sudo` を付ける必要はありません．必要なシステムパッケージのインストール時だけスクリプトが `sudo` を使います．YDLidar の Python バインディングと Pygame は，このディレクトリの `.venv` に入ります．SSH からも実行でき，画面がない場合の描画チェックには SDL のダミードライバーを使います．
+Raspberry Pi OS Trixie 上で，`example/Trixie/LIDAR` から普段のログインユーザーでセットアップします．スクリプト全体に `sudo` を付ける必要はありません．必要なシステムパッケージのインストール時だけスクリプトが `sudo` を使います．YDLidar の Python バインディングはログインユーザーの Python パッケージ領域（`python3 -m site --user-site`）に入り，Pygame は APT の `python3-pygame` を使います．SSH からも実行でき，画面がない場合の描画チェックには SDL のダミードライバーを使います．
 
 ```bash
 cd example/Trixie/LIDAR
 ./setup.sh
 ```
 
-セットアップ完了後，`.venv` の Python でテキスト出力のテストを実行します．
+セットアップ完了後，同じユーザーの `python3` でテキスト出力のテストを実行します．仮想環境を有効にしている場合は，先に `deactivate` してください．
 
 ```bash
-.venv/bin/python test_lidar.py
+python3 test_lidar.py
 ```
 
 点群ビューアは Pi のデスクトップ上で起動します．
 
 ```bash
-.venv/bin/python plot_lidar.py
+python3 plot_lidar.py
 ```
 
 点群はデフォルトで左右反転ON、回転角度+90度で表示します。左上の「LR FLIP」ボタンで左右反転を切り替えられます。マウスホイールで原点を中心に拡大・縮小し、ボタン以外の場所を左ドラッグすると点群の向きを回転できます。ウィンドウサイズも変更できます。

@@ -45,7 +45,7 @@ COMMAND_TIMEOUT = 0.25  # 指令更新途絶時の停止期限[秒]
 
 `RightHandMethod.py` の調整パラメータは3つです。`WALL_DISTANCE` で壁からの距離、`STOP_DISTANCE` で前方停止距離、`WALL_GAIN` で操舵の強さを決めます。蛇行する場合は `WALL_GAIN` を小さくします。`decide(points)` は `(操舵[%], 走行許可[%], 状態)` を返します。走行許可は100または0で、`AD_RightHand.py` が `FORWARD_SPEED` を掛けて実際の駆動指令[%]に変換します。
 
-LIDAR接続設定の適用は `LIDAR/lidar_config.py`（既存のテスト・ビューアと共通）、PWM変換は `PWM/motor_interactive.py` を再利用します。ジョイコンの入力取得・ボタン判定・手動指令の上書きは `UTIL/joycon.py` の `Joycon` クラスに分離しています。軸入力は `PWM/joy_drive.py` と共通の `PWM/joystick_input.py` で変換します。操作設定は引き続き `AD_RightHand.py` 先頭のUI設定を編集します。既存の `LIDAR/setup.sh` で構築した環境に `Adafruit_PCA9685` とその依存ライブラリも必要です。
+LIDAR接続設定の適用は `LIDAR/lidar_config.py`（既存のテスト・ビューアと共通）、PWM変換は `PWM/motor_interactive.py` を再利用します。ジョイコンの入力取得・ボタン判定・手動指令の上書きは `UTIL/joycon.py` の `Joycon` クラスに分離しています。軸入力は `PWM/joy_drive.py` と共通の `PWM/joystick_input.py` で変換します。操作設定は引き続き `AD_RightHand.py` 先頭のUI設定を編集します。実機で PWM を出す場合は，`LIDAR/setup.sh` の実行後に [Trixie サンプルの PWM 準備](../README.md#pwm-と右壁追従の確認) を参照し，`Adafruit_PCA9685` を追加してください．
 
 ## 車両API
 
@@ -76,13 +76,13 @@ with ModecarMini(test=True) as car:
 
 ```bash
 # LIDAR・ジョイコンを読み、最終指令値のみ表示（PWM出力なし）
-LIDAR/.venv/bin/python AD/AD_RightHand.py --test
+python3 AD/AD_RightHand.py --test
 
 # 自動走行（設定と校正を確認後，低い前進指令で開始）
-LIDAR/.venv/bin/python AD/AD_RightHand.py --forward-speed 0.10
+python3 AD/AD_RightHand.py --forward-speed 0.10
 
 # 距離・速度の変更例
-LIDAR/.venv/bin/python AD/AD_RightHand.py \
+python3 AD/AD_RightHand.py \
   --wall-distance 0.45 --stop-distance 0.15 --wall-gain 330 \
   --forward-speed 0.3
 
