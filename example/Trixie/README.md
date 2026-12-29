@@ -26,10 +26,10 @@ python3 UTIL/joycon_test.py
 
 **同梱の `PWM/setting.py` の ESC 停止値は `410` ですが，Wiki の車体では `410` で前進し，`368` を停止に使いました．** 駆動モーターを切り離すか駆動輪を浮かせ，バッテリーをすぐに切れる状態で，ESC の停止値・方向とステアの中央・可動範囲を確認して `setting.py` に反映してください．
 
-Python の PWM サンプルは既存の `Adafruit_PCA9685` を使用します．実機出力を使う場合は LiDAR のセットアップ後，同じユーザーの Python パッケージ領域に追加します．旧ドライバーの Trixie 実機でのインストールと PWM 出力は，今回の掲載作業では再検証していません．[旧ドライバーの配布元](https://pypi.org/project/Adafruit-PCA9685/)
+Python の PWM サンプルは既存の `Adafruit_PCA9685` を使用します．実機出力を使う場合は，普段のユーザーで `PWM/setup.sh` を実行します．仮想環境は作らず，`Adafruit-PCA9685` をユーザーの Python パッケージ領域に入れます．Pygame が読み込めない場合は APT で `python3-pygame` を追加し，最後に両方の読み込みを確認します．旧ドライバーの Trixie 実機でのインストールと PWM 出力は，今回の掲載作業では再検証していません．[旧ドライバーの配布元](https://pypi.org/project/Adafruit-PCA9685/)
 
 ```bash
-python3 -m pip install --target "$(python3 -m site --user-site)" Adafruit-PCA9685
+bash PWM/setup.sh
 ```
 
 | コマンド | 操作 |
