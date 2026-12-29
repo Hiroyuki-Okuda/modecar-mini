@@ -85,8 +85,11 @@ def main() -> None:
             if throttle is None:
                 break
 
-            pwm.set_pwm(setting.CHANNEL_STEERING, 0, steering_pwm(steer))
-            pwm.set_pwm(setting.CHANNEL_THROTTLE, 0, throttle_pwm(throttle))
+            steering_value = steering_pwm(steer)
+            throttle_value = throttle_pwm(throttle)
+            print(f"ステア：{steering_value}　モーター：{throttle_value}　で駆動します", flush=True)
+            pwm.set_pwm(setting.CHANNEL_STEERING, 0, steering_value)
+            pwm.set_pwm(setting.CHANNEL_THROTTLE, 0, throttle_value)
     finally:
         pwm.set_pwm(
             setting.CHANNEL_THROTTLE,
